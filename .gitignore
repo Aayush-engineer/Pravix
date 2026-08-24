@@ -8,3 +8,4 @@ __pycache__/
 .DS_Store
 data/training/*
 !data/training/.gitkeep
+!data/training/README.md
