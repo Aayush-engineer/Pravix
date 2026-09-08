@@ -1,0 +1,16 @@
+# Normalize line endings to LF for all text files, regardless of the
+# contributor's OS (Windows, WSL, macOS, Linux) — prevents noisy diffs
+# and merge conflicts caused by CRLF/LF mismatches, not real changes.
+* text=auto eol=lf
+
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.sh text eol=lf
+
+# Data files are binary-ish in practice (large, not meant for diffing) —
+# don't let git try to normalize or diff them line-by-line.
+*.csv -text
+*.json.gz binary
