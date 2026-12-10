@@ -1,0 +1,40 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+closed PRs with details: 331,008 | single-commit share: 0.408
+
+ALL | temporal | train 248,256 test 82,752 | test merge rate 0.77
+  history                        overall=0.801 | within-repo=0.542 [0.525, 0.558] (repos=447)
+  struct (no commit count)       overall=0.635 | within-repo=0.605 [0.591, 0.619] (repos=447)
+  struct + commit count          overall=0.649 | within-repo=0.619 [0.605, 0.634] (repos=447)
+  history + struct (no commits)  overall=0.822 | within-repo=0.628 [0.613, 0.643] (repos=447)
+
+ALL | repo-disjoint | train 265,825 test 65,183 | test merge rate 0.70
+  history                        overall=0.802 | within-repo=0.532 [0.514, 0.549] (repos=364)
+  struct (no commit count)       overall=0.652 | within-repo=0.629 [0.616, 0.644] (repos=364)
+  struct + commit count          overall=0.663 | within-repo=0.645 [0.631, 0.659] (repos=364)
+  history + struct (no commits)  overall=0.828 | within-repo=0.631 [0.614, 0.647] (repos=364)
+
+SINGLE-COMMIT | temporal | train 101,229 test 33,743 | test merge rate 0.74
+  history                        overall=0.837 | within-repo=0.581 [0.550, 0.610] (repos=142)
+  struct (no commit count)       overall=0.677 | within-repo=0.611 [0.586, 0.636] (repos=142)
+  struct + commit count          overall=0.677 | within-repo=0.611 [0.586, 0.636] (repos=142)
+  history + struct (no commits)  overall=0.855 | within-repo=0.645 [0.617, 0.675] (repos=142)
+
+SINGLE-COMMIT | repo-disjoint | train 109,196 test 25,776 | test merge rate 0.68
+  history                        overall=0.854 | within-repo=0.602 [0.573, 0.632] (repos=141)
+  struct (no commit count)       overall=0.695 | within-repo=0.627 [0.604, 0.651] (repos=141)
+  struct + commit count          overall=0.695 | within-repo=0.627 [0.604, 0.651] (repos=141)
+  history + struct (no commits)  overall=0.871 | within-repo=0.666 [0.638, 0.693] (repos=141)
+
+SINGLE-COMMIT, external | temporal | train 79,463 test 26,488 | test merge rate 0.71
+  history                        overall=0.829 | within-repo=0.600 [0.571, 0.631] (repos=114)
+  struct (no commit count)       overall=0.681 | within-repo=0.611 [0.585, 0.639] (repos=114)
+  struct + commit count          overall=0.681 | within-repo=0.611 [0.585, 0.639] (repos=114)
+  history + struct (no commits)  overall=0.849 | within-repo=0.654 [0.622, 0.683] (repos=114)
+
+SINGLE-COMMIT, external | repo-disjoint | train 85,230 test 20,721 | test merge rate 0.62
+  history                        overall=0.845 | within-repo=0.624 [0.592, 0.655] (repos=122)
+  struct (no commit count)       overall=0.695 | within-repo=0.636 [0.612, 0.661] (repos=122)
+  struct + commit count          overall=0.695 | within-repo=0.636 [0.612, 0.661] (repos=122)
+  history + struct (no commits)  overall=0.862 | within-repo=0.673 [0.642, 0.703] (repos=122)
+
+merged within 1 min: 0.104 of merged PRs

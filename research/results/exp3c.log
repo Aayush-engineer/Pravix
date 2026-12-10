@@ -1,0 +1,40 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+cumulative closed PRs by month:
+created_at
+2024-12        71
+2025-01       495
+2025-02      1036
+2025-03      1946
+2025-04      2941
+2025-05      9720
+2025-06     25392
+2025-07     44720
+2025-08     62899
+2025-09     76274
+2025-10     95350
+2025-11    116253
+2025-12    143239
+2026-01    184033
+2026-02    245715
+2026-03    331008
+
+agent mix by half-year:
+ agent       Claude_Code  Copilot  Cursor  Devin  Google_Jules  OpenAI_Codex
+created_at
+2024H2             0.00     0.00    0.00   1.00          0.00          0.00
+2025H1             0.14     0.11    0.02   0.15          0.00          0.58
+2025H2             0.31     0.38    0.05   0.03          0.02          0.21
+2026H1             0.62     0.23    0.03   0.01          0.00          0.10
+
+early slice 2024-12-24 -> 2025-07-15 | agent mix {'OpenAI_Codex': 0.56, 'Claude_Code': 0.16, 'Devin': 0.13, 'Copilot': 0.12, 'Cursor': 0.03, 'Google_Jules': 0.0}
+late slice  2025-07-15 -> 2026-03-31
+
+early | temporal 80/20                   thr>=4 train 26,965 test 6,742 prev=0.19 | size-only=0.673 | struct=0.891
+early | repo-disjoint                    thr>=3 train 29,045 test 4,662 prev=0.39 | size-only=0.609 | struct=0.767
+late | temporal 80/20                    thr>=5 train 237,840 test 59,461 prev=0.23 | size-only=0.656 | struct=0.748
+late | repo-disjoint                     thr>=5 train 236,780 test 60,521 prev=0.24 | size-only=0.661 | struct=0.738
+train early -> test late                 thr>=4 train 33,707 test 297,301 prev=0.30 | size-only=0.641 | struct=0.719
+early Claude_Code | temporal             thr>=4 train 4,196 test 1,049 prev=0.33 | size-only=0.554 | struct=0.661
+early Copilot | temporal                 thr>=16 train 3,283 test 821 prev=0.18 | size-only=0.717 | struct=0.816
+early Devin | temporal                   thr>=6 train 3,372 test 844 prev=0.36 | size-only=0.605 | struct=0.666
+early OpenAI_Codex | temporal            thr>=1 train 15,144 test 3,786 prev=0.12 | size-only=0.553 | struct=0.952

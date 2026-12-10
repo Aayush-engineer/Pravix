@@ -1,0 +1,42 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+closed PRs: 331,008
+join check | reviews: 0.434 | comments: 0.578 | review-comments (url join): 0.131
+share with any review/comment row: 0.692
+by agent:
+ agent
+Claude_Code     0.722
+Copilot         0.744
+Cursor          0.918
+Devin           0.998
+Google_Jules    0.928
+OpenAI_Codex    0.420
+effort quantiles: {0.5: 0.0, 0.75: 2.0, 0.8: 2.0, 0.9: 4.0, 0.99: 22.0}
+high-effort threshold >= 2 | prevalence 0.257 | merge rate high vs low: 0.77 / 0.73
+
+ALL | temporal | train 248,256 test 82,752 | test high-effort rate 0.26
+  size only                        AUC=0.634 AP=0.372 cov@20%=0.40 | within-repo=0.673 [0.662, 0.685] (repos=489)
+  history                          AUC=0.789 AP=0.564 cov@20%=0.46 | within-repo=0.510 [0.496, 0.525] (repos=489)
+  struct (no commit count)         AUC=0.667 AP=0.418 cov@20%=0.43 | within-repo=0.683 [0.672, 0.693] (repos=489)
+  history + struct                 AUC=0.834 AP=0.638 cov@20%=0.57 | within-repo=0.689 [0.676, 0.702] (repos=489)
+  struct + commit count (LEAKY)    AUC=0.718 AP=0.487 cov@20%=0.49 | within-repo=0.723 [0.712, 0.735] (repos=489)
+
+ALL | repo-disjoint | train 265,825 test 65,183 | test high-effort rate 0.26
+  size only                        AUC=0.647 AP=0.386 cov@20%=0.44 | within-repo=0.693 [0.680, 0.707] (repos=336)
+  history                          AUC=0.816 AP=0.601 cov@20%=0.53 | within-repo=0.508 [0.494, 0.521] (repos=336)
+  struct (no commit count)         AUC=0.697 AP=0.462 cov@20%=0.49 | within-repo=0.700 [0.687, 0.713] (repos=336)
+  history + struct                 AUC=0.852 AP=0.676 cov@20%=0.62 | within-repo=0.692 [0.678, 0.706] (repos=336)
+  struct + commit count (LEAKY)    AUC=0.744 AP=0.534 cov@20%=0.53 | within-repo=0.741 [0.727, 0.755] (repos=336)
+
+SINGLE-COMMIT | temporal | train 101,229 test 33,743 | test high-effort rate 0.14
+  size only                        AUC=0.525 AP=0.144 cov@20%=0.22 | within-repo=0.509 [0.481, 0.537] (repos=107)
+  history                          AUC=0.825 AP=0.503 cov@20%=0.53 | within-repo=0.560 [0.528, 0.592] (repos=107)
+  struct (no commit count)         AUC=0.602 AP=0.186 cov@20%=0.30 | within-repo=0.572 [0.544, 0.599] (repos=107)
+  history + struct                 AUC=0.841 AP=0.525 cov@20%=0.56 | within-repo=0.599 [0.568, 0.628] (repos=107)
+  struct + commit count (LEAKY)    AUC=0.602 AP=0.186 cov@20%=0.30 | within-repo=0.572 [0.544, 0.599] (repos=107)
+
+SINGLE-COMMIT | repo-disjoint | train 109,196 test 25,776 | test high-effort rate 0.13
+  size only                        AUC=0.523 AP=0.133 cov@20%=0.21 | within-repo=0.506 [0.475, 0.537] (repos=81)
+  history                          AUC=0.835 AP=0.472 cov@20%=0.57 | within-repo=0.552 [0.512, 0.588] (repos=81)
+  struct (no commit count)         AUC=0.645 AP=0.205 cov@20%=0.39 | within-repo=0.567 [0.540, 0.596] (repos=81)
+  history + struct                 AUC=0.861 AP=0.501 cov@20%=0.65 | within-repo=0.591 [0.552, 0.626] (repos=81)
+  struct + commit count (LEAKY)    AUC=0.645 AP=0.205 cov@20%=0.39 | within-repo=0.567 [0.540, 0.596] (repos=81)

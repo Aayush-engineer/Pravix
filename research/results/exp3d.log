@@ -1,0 +1,19 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+EARLY | rows 33,707 | users 2,502 | top-10 users share 0.57 | temporal-test PRs from users seen in train: 0.86
+  temporal 80/20                 test   6,742 prev=0.19 | size-only=0.673 | struct=0.891 | struct w/o body/title len=0.874
+  temporal, unseen users only    test     964 prev=0.23 | size-only=0.634 | struct=0.664 | struct w/o body/title len=0.595
+  repo-disjoint                  test   4,662 prev=0.39 | size-only=0.609 | struct=0.767 | struct w/o body/title len=0.709
+  user-disjoint                  test   4,282 prev=0.15 | size-only=0.680 | struct=0.788 | struct w/o body/title len=0.719
+
+EARLY, Codex only | rows 18,930 | users 1,264 | top-10 users share 0.60 | temporal-test PRs from users seen in train: 0.92
+  temporal 80/20                 test   3,786 prev=0.12 | size-only=0.553 | struct=0.952 | struct w/o body/title len=0.942
+  temporal, unseen users only    skipped (test 306 rows)
+  repo-disjoint                  test   1,571 prev=0.54 | size-only=0.516 | struct=0.686 | struct w/o body/title len=0.638
+  user-disjoint                  test   2,887 prev=0.43 | size-only=0.568 | struct=0.635 | struct w/o body/title len=0.606
+
+LATE | rows 297,301 | users 22,760 | top-10 users share 0.38 | temporal-test PRs from users seen in train: 0.75
+  temporal 80/20                 test  59,461 prev=0.23 | size-only=0.656 | struct=0.748 | struct w/o body/title len=0.726
+  temporal, unseen users only    test  14,647 prev=0.19 | size-only=0.617 | struct=0.708 | struct w/o body/title len=0.669
+  repo-disjoint                  test  60,521 prev=0.24 | size-only=0.661 | struct=0.738 | struct w/o body/title len=0.715
+  user-disjoint                  test  43,778 prev=0.16 | size-only=0.671 | struct=0.751 | struct w/o body/title len=0.710

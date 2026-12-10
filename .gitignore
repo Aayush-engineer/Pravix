@@ -9,3 +9,4 @@ __pycache__/
 data/training/*
 !data/training/.gitkeep
 !data/training/README.md
+external/

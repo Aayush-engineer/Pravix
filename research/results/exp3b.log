@@ -1,0 +1,17 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+PRs in repos with >=100 stars: 1.000 (331,008) | repos: 22,308
+bot share of all review/comment messages: 0.559
+Spearman(log_changes, effort bots incl.) = 0.230
+Spearman(log_changes, effort human only) = 0.177
+
+ALL repos | rows 331,008
+  temporal 80/20  bots incl.  thr>=5 prev=0.23 | size-only AUC=0.657 | struct AUC=0.748
+  temporal 80/20  human only  thr>=2 prev=0.25 | size-only AUC=0.603 | struct AUC=0.691
+  repo-disjoint   bots incl.  thr>=5 prev=0.24 | size-only AUC=0.662 | struct AUC=0.741
+  repo-disjoint   human only  thr>=2 prev=0.26 | size-only AUC=0.608 | struct AUC=0.715
+
+repos with >=100 stars | rows 331,008
+  temporal 80/20  bots incl.  thr>=5 prev=0.23 | size-only AUC=0.657 | struct AUC=0.748
+  temporal 80/20  human only  thr>=2 prev=0.25 | size-only AUC=0.603 | struct AUC=0.691
+  repo-disjoint   bots incl.  thr>=5 prev=0.24 | size-only AUC=0.662 | struct AUC=0.741
+  repo-disjoint   human only  thr>=2 prev=0.26 | size-only AUC=0.608 | struct AUC=0.715

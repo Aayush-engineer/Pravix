@@ -1,0 +1,19 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+closed PRs: 332,406 | with commit details: 0.996
+coverage by agent:
+ agent
+Claude_Code     0.992
+Copilot         0.999
+Cursor          0.998
+Devin           0.999
+Google_Jules    1.000
+OpenAI_Codex    0.999
+
+rows: 331,008 | temporal test starts 2026-03-02
+temporal        history only           overall AUC=0.801 | within-repo mean=0.542 median=0.534 (repos=447)
+temporal        structure only         overall AUC=0.655 | within-repo mean=0.627 median=0.624 (repos=447)
+temporal        history + structure    overall AUC=0.829 | within-repo mean=0.656 median=0.676 (repos=447)
+repo-disjoint: 0.20 of rows held out, 4,418 repos
+repo-disjoint   history only           overall AUC=0.802 | within-repo mean=0.532 median=0.539 (repos=364)
+repo-disjoint   structure only         overall AUC=0.664 | within-repo mean=0.659 median=0.662 (repos=364)
+repo-disjoint   history + structure    overall AUC=0.834 | within-repo mean=0.661 median=0.677 (repos=364)
