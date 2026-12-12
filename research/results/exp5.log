@@ -1,0 +1,21 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+=== closed PRs (instant merges included) | rows 31,268 | users 1,561 | top-10 users share 0.74 | threshold >= 2 | high-cost share 0.28
+  T0-lite (all features)     temporal=0.946 | user-disjoint 0.752 +/- 0.053
+  minus agent                temporal=0.939 | user-disjoint 0.751 +/- 0.068
+  minus time of day/week     temporal=0.948 | user-disjoint 0.752 +/- 0.045
+  minus text features        temporal=0.943 | user-disjoint 0.717 +/- 0.047
+  minus language             temporal=0.932 | user-disjoint 0.724 +/- 0.020
+  size only (1 feature)      temporal=0.564 | user-disjoint 0.579 +/- 0.030
+  size only (4 features)     temporal=0.652 | user-disjoint 0.615 +/- 0.020
+  T0-lite, repo-disjoint (same seeds): 0.831 +/- 0.025
+
+=== closed PRs, instant merges removed | rows 21,722 | users 1,497 | top-10 users share 0.68 | threshold >= 4 | high-cost share 0.20
+  T0-lite (all features)     temporal=0.863 | user-disjoint 0.785 +/- 0.019
+  minus agent                temporal=0.856 | user-disjoint 0.798 +/- 0.028
+  minus time of day/week     temporal=0.861 | user-disjoint 0.781 +/- 0.022
+  minus text features        temporal=0.856 | user-disjoint 0.721 +/- 0.038
+  minus language             temporal=0.854 | user-disjoint 0.808 +/- 0.028
+  size only (1 feature)      temporal=0.626 | user-disjoint 0.672 +/- 0.042
+  size only (4 features)     temporal=0.692 | user-disjoint 0.717 +/- 0.030
+  T0-lite, repo-disjoint (same seeds): 0.872 +/- 0.042

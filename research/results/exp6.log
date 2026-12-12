@@ -1,0 +1,25 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+=== all non-instant (pooled) | rows 21,722 | users 1,497 | temporal-test rows from seen users 0.89 | high-cost share 0.20 (thr>=4) | merge rate 0.67
+  hc     T0-lite         temporal 0.863 | user-disjoint 0.785 +/- 0.019
+  hc     minus text      temporal 0.856 | user-disjoint 0.721 +/- 0.038
+  hc     size only (4)   temporal 0.692 | user-disjoint 0.717 +/- 0.030
+  merged T0-lite         temporal 0.601 | user-disjoint 0.571 +/- 0.041
+  merged minus text      temporal 0.606 | user-disjoint 0.583 +/- 0.040
+  merged size only (4)   temporal 0.586 | user-disjoint 0.571 +/- 0.029
+
+=== Codex only | rows 11,636 | users 1,074 | temporal-test rows from seen users 0.90 | high-cost share 0.27 (thr>=1) | merge rate 0.74
+  hc     T0-lite         temporal 0.882 | user-disjoint 0.630 +/- 0.038
+  hc     minus text      temporal 0.865 | user-disjoint 0.608 +/- 0.053
+  hc     size only (4)   temporal 0.596 | user-disjoint 0.494 +/- 0.020
+  merged T0-lite         temporal 0.602 | user-disjoint 0.610 +/- 0.026
+  merged minus text      temporal 0.586 | user-disjoint 0.610 +/- 0.027
+  merged size only (4)   temporal 0.542 | user-disjoint 0.574 +/- 0.027
+
+=== Codex single-commit | rows 9,084 | users 822 | temporal-test rows from seen users 0.93 | high-cost share 0.19 (thr>=1) | merge rate 0.74
+  hc     T0-lite         temporal 0.914 | user-disjoint 0.662 +/- 0.093
+  hc     minus text      temporal 0.913 | user-disjoint 0.660 +/- 0.088
+  hc     size only (4)   temporal 0.690 | user-disjoint 0.491 +/- 0.041
+  merged T0-lite         temporal 0.650 | user-disjoint 0.566 +/- 0.032
+  merged minus text      temporal 0.640 | user-disjoint 0.559 +/- 0.045
+  merged size only (4)   temporal 0.577 | user-disjoint 0.555 +/- 0.025
