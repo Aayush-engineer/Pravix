@@ -1,0 +1,22 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+PRs 33,596 | merged 0.715 | open 0.069
+instant-merge share of ALL PRs: 0.284  (package README says 0.326)
+by agent (n, merged rate, instant share):
+                  n  merged  instant
+agent
+Claude_Code     459   0.590    0.033
+Copilot        4970   0.430    0.000
+Cursor         1541   0.652    0.086
+Devin          4827   0.538    0.010
+OpenAI_Codex  21799   0.826    0.429
+
+review-comment URL join: 0.995 of URLs match a PR
+
+effort quantiles (comments + review_comments, bots included): {0.5: 0.0, 0.75: 2.0, 0.8: 3.0, 0.9: 5.0, 0.95: 9.0, 0.99: 25.0}
+threshold (80th pct) = 3 | PRs at/above threshold: 0.207
+capped comments (n_com == 30): 44 PRs | among high-effort PRs: 0.006
+bot share of comment+review-comment messages: 0.608
+merge rate high vs low effort (closed PRs only):
+hi
+False    0.799
+True     0.638

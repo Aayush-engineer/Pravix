@@ -1,0 +1,40 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+pull_request: 33,596 rows
+  id:int64, number:int64, title:string, body:string, agent:string, user_id:int64, user:string, state:string, created_at:string, closed_at:string, merged_at:string, repo_id:int64, repo_url:string, html_url:string
+
+repository: 2,807 rows
+  id:int64, url:string, license:string, full_name:string, language:string, forks:int64, stars:int64
+
+pr_comments: 39,122 rows
+  id:int64, pr_id:int64, user:string, user_id:int64, user_type:string, created_at:string, body:string
+
+pr_reviews: 28,875 rows
+  id:int64, pr_id:int64, user:string, user_type:string, state:string, submitted_at:string, body:string
+
+pr_review_comments_v2: 26,868 rows
+  id:int64, pull_request_review_id:int64, user:string, user_type:string, diff_hunk:string, path:string, position:double, original_position:int64, commit_id:string, original_commit_id:string, body:string, pull_request_url:string, created_at:string, updated_at:string, in_reply_to_id:double
+
+pr_timeline: 325,500 rows
+  pr_id:int64, event:string, commit_id:string, created_at:string, actor:string, assignee:string, label:string, message:string
+
+pr_commits: 88,576 rows
+  sha:string, pr_id:int64, author:string, committer:string, message:string
+
+=== TRUNCATION CHECK: per-PR row counts (highest values and how many PRs have them) ===
+pr_comments (key pr_id): PRs 12,975 | max per PR 30 | highest counts -> #PRs: 30:44, 29:3, 28:2, 27:3, 26:2, 25:3
+pr_reviews (key pr_id): PRs 8,140 | max per PR 30 | highest counts -> #PRs: 30:79, 29:5, 28:7, 27:6, 26:13, 25:10
+pr_review_comments_v2 (key pull_request_url): PRs 4,474 | max per PR 159 | highest counts -> #PRs: 159:1, 72:1, 71:1, 68:1, 67:1, 63:1
+pr_commits (key pr_id): PRs 33,580 | max per PR 30 | highest counts -> #PRs: 30:227, 29:21, 28:16, 27:16, 26:17, 25:24
+
+v3 PRs: 33,596 | also in current main table: 0.973
+state v3 vs v5:
+ state_v5  closed  missing  open
+state_v3
+closed     30405      879     0
+open        1295       15  1002
+merged v3 vs v5:
+ merged_v5  False  True
+merged_v3
+False       9250    332
+True         701  23313

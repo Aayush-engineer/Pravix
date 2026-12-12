@@ -1,0 +1,44 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+v3 PRs 33,596 | closed with size features 31,268 | instant-merged 0.305
+
+=== closed PRs (includes instant merges) | rows 31,268 | effort threshold >= 2 | high-cost share 0.28
+temporal-test PRs from users seen in train: 0.95
+  temporal 80/20                 test  6,254 | size-only AUC=0.564 | T0-lite AUC=0.946
+  temporal, unseen users only    test    314 | size-only AUC=0.580 | T0-lite AUC=0.721
+  repo-disjoint                  test 11,986 | size-only AUC=0.559 | T0-lite AUC=0.927
+  user-disjoint                  test  9,922 | size-only AUC=0.601 | T0-lite AUC=0.827
+
+=== closed PRs, instant merges removed | rows 21,722 | effort threshold >= 4 | high-cost share 0.20
+temporal-test PRs from users seen in train: 0.89
+  temporal 80/20                 test  4,345 | size-only AUC=0.626 | T0-lite AUC=0.863
+  temporal, unseen users only    test    474 | size-only AUC=0.693 | T0-lite AUC=0.716
+  repo-disjoint                  test  3,743 | size-only AUC=0.705 | T0-lite AUC=0.833
+  user-disjoint                  test  6,310 | size-only AUC=0.665 | T0-lite AUC=0.787
+
+=== WASTED EFFORT AND MERGE RATE BY EFFORT LEVEL ===
+all closed: share of messages on never-merged PRs = 0.311 (human-only 0.293); never-merged PRs are 0.232 of PRs
+                     size   mean
+agent        hc
+Claude_Code  False    215  0.712
+             True     164  0.720
+Copilot      False   1554  0.359
+             True    2334  0.677
+Cursor       False    765  0.763
+             True     581  0.725
+Devin        False    808  0.634
+             True    3860  0.540
+OpenAI_Codex False  19287  0.870
+             True    1700  0.718
+no instant merges: share of messages on never-merged PRs = 0.316 (human-only 0.293); never-merged PRs are 0.334 of PRs
+                    size   mean
+agent        hc
+Claude_Code  False   204  0.696
+             True    160  0.712
+Copilot      False  1554  0.359
+             True   2333  0.677
+Cursor       False   669  0.729
+             True    545  0.706
+Devin        False   794  0.627
+             True   3827  0.536
+OpenAI_Codex False  9972  0.749
+             True   1664  0.712
