@@ -10,7 +10,7 @@
 
 ## Why this exists
 
-AI coding agents open a lot of pull requests, and maintainers need ways to decide which ones deserve their time. GitHub has added controls for limiting incoming pull requests. Several free triage tools score PRs with hand-set heuristics. As far as I could tell from their READMEs, none publishes accuracy against real outcomes. I have not benchmarked them yet.
+AI coding agents open a lot of pull requests, and maintainers need ways to decide which ones deserve their time. GitHub has added controls for limiting incoming pull requests. Several free triage tools score PRs with hand-set heuristics. As far as I could tell from their public descriptions, none publishes accuracy against real outcomes. I have not benchmarked them yet.
 
 Recent papers report high accuracy at predicting review effort from structural features. Pravix asks a narrower question: how much of that accuracy survives when the evaluation holds out whole submitters, and what do the labels actually measure?
 
@@ -21,7 +21,7 @@ On the AIDev dataset (the version used by the MSR '26 Circuit Breaker paper, plu
 - A simplified model matches the paper's full-model AUC on its own splits (0.95 temporal, 0.83 repo-disjoint) and scores 0.75 to 0.79 when whole submitters are held out. For Codex it falls from 0.88 to 0.63.
 - I could not reproduce the paper's size-only baseline of 0.93. I get 0.56 to 0.65.
 - Merge outcome is barely predictable from these features on unseen submitters (about 0.57 to 0.61).
-- "High review effort" is about 55% to 70% bot messages, and for a third of high-effort PRs from Codex, Devin and Cursor there is no human message at all.
+- "High review effort" is mostly bot messages (about 50% to 70% depending on the agent), and for a third of high-effort PRs from Codex, Devin and Cursor there is no human message at all.
 
 These are exploratory results from one person. Size and text features are final-state proxies, not true creation-time values.
 

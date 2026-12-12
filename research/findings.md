@@ -31,12 +31,12 @@ Can cheap structural features of an agent-authored pull request predict (a) whet
 | Structure only (size, files, tests, description; no commit count) | 0.635 | 0.605 [0.591, 0.619] |
 | History + structure | 0.822 | 0.628 [0.613, 0.643] |
 
-In the single-commit cohort with repo-disjoint evaluation, within-repo AUC is 0.602 for history, 0.627 for structure and 0.666 for both. Adding the final commit count raises within-repo AUC by about 0.015 to 0.04, which is a leak of review-time activity. Source: `results/exp2.log`.
+In the single-commit cohort with repo-disjoint evaluation, within-repo AUC is 0.602 for history, 0.627 for structure and 0.666 for both. Adding the final commit count raised within-repo merge AUC by about 0.015 here, and within-repo effort AUC by about 0.04 (`exp3.log`), which is consistent with a leak of review-time activity. Source: `results/exp2.log`.
 
 ### 2. Review effort in v5
 
-- Size alone, repo-disjoint, paper-style label (bot messages counted): AUC 0.662. The paper reports 0.65 for the same split.
-- Within repos, size alone gives 0.693 and the full structure set 0.700. In the single-commit cohort, size alone is at chance (0.506).
+- Paper-style label (bot messages counted), size alone, repo-disjoint: AUC 0.662. The paper reports 0.65 for the same split (`exp3b.log`).
+- Human-messages-only label, within-repo AUC, repo-disjoint: size alone 0.693, full structure set 0.700. In the single-commit cohort, size alone is at chance (0.506) (`exp3.log`).
 - Bots wrote 55.9% of all review and comment messages.
 
 Sources: `results/exp3.log`, `results/exp3b.log`.
