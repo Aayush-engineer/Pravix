@@ -1,0 +1,6 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+all closed (paper-like, instant merges included)   rows 31,268 | thr>=2 | Codex share of test 0.77 | T0-lite 0.946 | size only (4) 0.652
+all closed, Codex removed                          rows 10,281 | thr>=6 | Codex share of test 0.00 | T0-lite 0.748 | size only (4) 0.702
+all non-Codex, instant merges removed              rows 10,086 | thr>=6 | Codex share of test 0.00 | T0-lite 0.743 | size only (4) 0.706
+Codex only, instant merges included                rows 20,987 | thr>=1 | Codex share of test 1.00 | T0-lite 0.959 | size only (4) 0.588
+Codex only, instant merges removed                 rows 11,636 | thr>=1 | Codex share of test 1.00 | T0-lite 0.882 | size only (4) 0.596

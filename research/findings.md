@@ -47,8 +47,8 @@ Sources: `results/exp3.log`, `results/exp3b.log`.
 |---|---|---|
 | Temporal 80/20 | 0.957 | 0.946 |
 | Repo-disjoint | 0.8345 | 0.831 +/- 0.025 (5 seeds) |
-| User-disjoint | not reported | **0.752 +/- 0.053** |
-| User-disjoint, instant merges removed (21,722 PRs) | not reported | 0.785 +/- 0.019 |
+| "User-disjoint" (bot accounts counted as users; **superseded by section 6**) | not reported | 0.752 +/- 0.053 |
+| Same, instant merges removed (21,722 PRs; **superseded by section 6**) | not reported | 0.785 +/- 0.019 |
 
 Size alone: the paper reports 0.933 on a temporal split. One size feature gives 0.564 and four size columns give 0.652 in ours. **We could not reproduce the paper's size-only baseline.** Sources: `results/exp4.log`, `results/exp5.log`.
 
@@ -70,10 +70,36 @@ Size alone: the paper reports 0.933 on a temporal split. One size feature gives 
 
 Sources: `results/exp4.log`, `results/exp7.log`.
 
+## 6. Recovered submitters per agent (v3, instant merges removed, Experiment 8)
+
+Sections 3 to 5 group by the PR's `user_id`, which is a person only for Codex and Claude Code. Copilot, Devin and Cursor PRs are authored by a bot account, so any "user-disjoint" result there that grouped by `user_id` is superseded by this section. Here a pseudonymous submitter is recovered per PR: the PR author (Codex, Claude Code), the PR assignee (Copilot) or a human co-author trailer in the commit messages (Devin, Cursor). Identities are hashed with a local salt and only aggregates are published. I have not verified that an assignee or co-author is the person who triggered the agent.
+
+| Agent | Submitters | Top-10 share | Test rows from seen submitters | High effort: temporal / submitter-disjoint | Merged: temporal / submitter-disjoint |
+|---|---|---|---|---|---|
+| Copilot | 940 | 0.13 | 0.48 | 0.796 / 0.793 +/- 0.011 | 0.719 / 0.712 +/- 0.011 |
+| Devin | 499 | 0.30 | 0.75 | 0.639 / 0.695 +/- 0.012 | 0.664 / 0.614 +/- 0.027 |
+| Cursor (68% coverage) | 241 | 0.31 | 0.66 | 0.556 / 0.589 +/- 0.039 | 0.623 / 0.634 +/- 0.042 |
+| Codex | 1,066 | 0.55 | 0.91 | 0.883 / 0.677 +/- 0.090 | 0.606 / 0.569 +/- 0.018 |
+| Pooled | 2,844 | 0.33 | 0.74 | 0.864 / 0.827 +/- 0.027 | 0.613 / 0.651 +/- 0.013 |
+
+AUC of the full feature set, 5 seeds for the disjoint splits. Claude Code was skipped (356 rows). The memorization effect is large only where a few submitters dominate (Codex). For Copilot, where submitters are spread out, temporal and submitter-disjoint results match, and size alone reaches 0.76 for effort and 0.68 for merge. Sources: `results/submitters.log`, `results/exp8.log`.
+
+## 7. Where the pooled temporal AUC comes from (v3, Experiment 9)
+
+| Cohort (temporal 80/20, single seed) | Rows | Effort threshold | Codex share of test | Full features | Size only (4) |
+|---|---|---|---|---|---|
+| All closed, instant merges included (paper-like) | 31,268 | 2 | 0.77 | 0.946 | 0.652 |
+| All closed, Codex removed | 10,281 | 6 | 0.00 | 0.748 | 0.702 |
+| Non-Codex, instant merges removed | 10,086 | 6 | 0.00 | 0.743 | 0.706 |
+| Codex only, instant merges included | 20,987 | 1 | 1.00 | 0.959 | 0.588 |
+| Codex only, instant merges removed | 11,636 | 1 | 1.00 | 0.882 | 0.596 |
+
+The pooled test set is 77% Codex, so the pooled number is mostly a Codex number. The chain is 0.946 pooled, 0.959 Codex, 0.882 Codex without instant merges, and 0.677 +/- 0.090 for Codex on unseen submitters (section 6). Each step changes the cohort and the effort threshold, so this is a decomposition and not a controlled ablation. Without Codex the temporal AUC is about 0.75, in the same range as the per-agent submitter-disjoint results in section 6 (0.59 to 0.79). I have not checked whether the paper's own test set has a similar Codex share; v3 is 65% Codex overall. Source: `results/exp9.log`.
+
 ## What these results support
 
-- A simplified model matches the paper's full-model AUC on the paper's own splits, and loses roughly 0.2 on unseen submitters. A few submitters account for most PRs, and a person's PRs resemble each other.
-- On unseen submitters, merge outcome is barely predictable from these features (about 0.57 to 0.61 on v3, about 0.60 to 0.67 within repos on v5).
+- A simplified model matches the paper's full-model AUC on the paper's own splits. The drop on unseen submitters is large for Codex (0.88 to 0.68), where ten submitters write 55% of PRs, and absent for Copilot (0.80 to 0.79), where they write 13% (section 6).
+- Merge outcome is weakly predictable on unseen submitters: 0.57 for Codex, 0.61 for Devin, 0.63 for Cursor (small sample) and 0.71 for Copilot (section 6).
 - "High effort" measures engagement, partly by bots, and is not waste.
 
 ## What these results do not support

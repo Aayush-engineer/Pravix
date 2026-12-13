@@ -1,0 +1,9 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+coverage by agent (share of PRs with a submitter id), source mix, distinct submitters, top-10 share:
+  Claude_Code   coverage 0.983 | sources {'pr_user': 451} | submitters 229 | top-10 share 0.29
+  Copilot       coverage 0.998 | sources {'assignee': 4930, 'trailer': 31} | submitters 1,147 | top-10 share 0.11
+  Cursor        coverage 0.685 | sources {'trailer': 1055} | submitters 292 | top-10 share 0.32
+  Devin         coverage 0.958 | sources {'trailer': 4625} | submitters 514 | top-10 share 0.30
+  OpenAI_Codex  coverage 0.998 | sources {'pr_user': 21764} | submitters 1,275 | top-10 share 0.69
+submitters appearing under more than one agent: 94 of 3,358
+saved v3_submitters.parquet (hashed ids only)
