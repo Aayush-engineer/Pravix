@@ -5,7 +5,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from huggingface_hub import hf_hub_download
-from sklearn.metrics import roc_auc_score
+
+from aidev_eval import past_stats, smoothed_rate, within_repo_ci  # noqa: F401
 
 PRIOR_W = 2.0
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,17 +31,12 @@ def build() -> pd.DataFrame:
     d["owner"] = d["repo_url"].str.extract(r"repos/([^/]+)/")[0]
     d["self_owned"] = (d["user"].str.lower() == d["owner"].str.lower()).astype(int)
 
+    # The shrinkage prior is the global merge rate (a small look-ahead, kept so logged results stay reproducible).
     prior = d["merged"].mean()
-    cs, cr, mg = d["created_s"].values, d["closed_s"].values, d["merged"].values
     for key, name in [("user_id", "user"), ("repo_id", "repo")]:
-        n_out, s_out = np.zeros(len(d)), np.zeros(len(d))
-        for idx in d.groupby(key).indices.values():
-            order = np.argsort(cr[idx])
-            cum = np.concatenate([[0], np.cumsum(mg[idx][order])])
-            pos = np.searchsorted(cr[idx][order], cs[idx], side="left")
-            n_out[idx], s_out[idx] = pos, cum[pos]
+        n_out, s_out = past_stats(d["created_s"], d["closed_s"], d["merged"], d[key])
         d[f"{name}_n"] = n_out
-        d[f"{name}_rate"] = (s_out + prior * PRIOR_W) / (n_out + PRIOR_W)
+        d[f"{name}_rate"] = smoothed_rate(n_out, s_out, prior, PRIOR_W)
 
     body = d["body"].fillna("")
     d["body_len"] = np.log1p(body.str.len())
@@ -54,19 +50,3 @@ def build() -> pd.DataFrame:
     d["touches_tests"] = d["touches_tests"].astype(int)
     d["agent_code"] = d["agent"].astype("category").cat.codes
     return d
-
-
-def within_repo_ci(te, score, min_n=20, min_each=5, boot=1000, seed=0):
-    """Mean per-repo AUC with a bootstrap 95% CI over repos."""
-    t = te.assign(score=score)
-    vals = []
-    for _, g in t.groupby("repo_id"):
-        k = int(g["merged"].sum())
-        if len(g) >= min_n and k >= min_each and len(g) - k >= min_each:
-            vals.append(roc_auc_score(g["merged"], g["score"]))
-    if not vals:
-        return np.nan, np.nan, np.nan, 0
-    v = np.array(vals)
-    rng = np.random.default_rng(seed)
-    means = [v[rng.integers(0, len(v), len(v))].mean() for _ in range(boot)]
-    return v.mean(), np.percentile(means, 2.5), np.percentile(means, 97.5), len(v)

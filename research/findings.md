@@ -17,7 +17,7 @@ Can cheap structural features of an agent-authored pull request predict (a) whet
 - **Effort** = comments + review comments per PR (v3 experiments follow the paper: bots included; the v5 experiments also add review objects). **High effort** = at or above the 80th percentile, minimum 1 message.
 - **Size** features are summed over all commits in `pr_commit_details`. They describe the PR as it ended, not as it was opened, and can count a line more than once.
 - **Text** features come from the final PR description, which agents can edit after creation.
-- **History** features (v5 only) use only PRs of the same user or repo that had closed before the current PR was opened.
+- **History** features (v5 only) use only PRs of the same user or repo that had closed before the current PR was opened. The shrinkage prior is the global merge rate over all PRs, which is a small look-ahead (kept so the logged results stay reproducible).
 - Copilot, Devin and Cursor PRs are authored by one bot account each, so "user" is a person only for Codex and Claude Code (459 PRs in v3). Submitter-disjoint results are meaningful for Codex, not for the other agents.
 - Our features are a simplified subset of the paper's (no CI, docs or dependency file flags) and the model is scikit-learn HistGradientBoosting, not LightGBM.
 

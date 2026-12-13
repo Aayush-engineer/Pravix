@@ -43,3 +43,22 @@ jobs:
             test -f "$f" || { echo "Missing required file: $f"; exit 1; }
           done
           echo "OK: all required governance files present"
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: pip install numpy pandas scikit-learn pytest
+
+      - name: Unit tests (leakage-safe history, evaluation helpers)
+        run: pytest research/tests -q
+
+      - name: Every number in findings.md must appear in a results log
+        run: python research/check_numbers.py
