@@ -21,6 +21,18 @@ Can cheap structural features of an agent-authored pull request predict (a) whet
 - Copilot, Devin and Cursor PRs are authored by one bot account each, so "user" is a person only for Codex and Claude Code (459 PRs in v3). Submitter-disjoint results are meaningful for Codex, not for the other agents.
 - Our features are a simplified subset of the paper's (no CI, docs or dependency file flags) and the model is scikit-learn HistGradientBoosting, not LightGBM.
 
+## Related work (read from abstracts and excerpts only)
+
+Several points in this audit overlap with published work. I list it here so the claims below are read as confirmations and quantifications, not as discoveries.
+
+- Circuit Breaker, "Early-Stage Prediction of Review Effort in AI-Generated Pull Requests" (MSR '26, arXiv:2601.00753): the final version reports size-only AUC falling from 0.93 to 0.65 on a repo-disjoint split and attributes this to temporal confounders. It also states 99% label agreement when bot messages are excluded. I have not checked how that agreement was computed; section 5 below reports that 33% to 40% of high-effort PRs from three agents have no human message.
+- "Let's Make Every Pull Request Meaningful" (arXiv:2601.18749): regression analysis of human and agentic PRs; reports that submitter attributes dominate merge outcomes.
+- "Reliable Mining of Heterogeneous AI Coding-Agent Data" (arXiv:2611.20297): reports that pooling records from several agents can reverse conclusions, and that removing the dominant agent flips a merge-rate gap. Section 7 below is a similar decomposition for AUC.
+- "Predicting Acceptance and Review Effort in Human and Agent Pull Requests" (arXiv:2607.12057): a leakage-aware, submission-time-features pipeline on AIDev.
+- An IJRASET paper (doi:10.22214/ijraset.2026.84804) argues that repository popularity confounds agent PR acceptance and reports that AIDev's 100+ star tier covers a small share of decided agent PRs. I have not verified that figure.
+
+What this audit adds, as far as I know: submitter-disjoint evaluation with recovered submitters for four agents (the effect is large for Codex and absent for Copilot), the human versus bot breakdown of the effort label, a history-only baseline with within-repo AUC, and code, tests and logs for all of it. Everything here uses AIDev's curated subset of repositories with 100 or more stars, a small and popular slice of agent PRs, so none of it should be assumed to generalize to ordinary repositories.
+
 ## Results
 
 ### 1. History explains most of the headline merge AUC (v5, temporal split, last 25% of PRs)

@@ -26,6 +26,10 @@ On the AIDev dataset (the version used by the MSR '26 Circuit Breaker paper, plu
 
 These are exploratory results from one person. Size and text features are final-state proxies, not true creation-time values.
 
+## Data and credit
+
+Built on the public AIDev dataset (CC BY 4.0; each source repository keeps its own license). Please cite the dataset papers (arXiv:2507.15003 and arXiv:2602.09185) and the MSR '26 Mining Challenge papers discussed in `research/findings.md`. This repository publishes aggregate results only, never PR text, commit messages or per-submitter data.
+
 ## Roadmap
 
 - [x] **Phase 0, audit:** reproduce the published setup, test it on unseen submitters, write up what holds
