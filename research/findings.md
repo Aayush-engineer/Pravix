@@ -142,3 +142,5 @@ Requires Python 3.12 and a few GB of network transfer from the Hugging Face Hub.
     make compare      # compare the rerun logs with the committed ones in research/results/
 
 If downloads time out, disabling IPv6 (`sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1`) fixed it for me on WSL. Small numeric differences between a rerun and the committed logs can come from library versions; `make compare` reports the largest difference per log. The legacy scripts `pull_pr_data.py` and `train_baseline.py` belong to the original plan and are not part of this audit.
+
+A fresh install from `research/requirements.txt` gave Python 3.12.3, pandas 3.1.2, scikit-learn 1.10.0, numpy 2.5.5, pyarrow 26.0.1 and huggingface_hub 2.7.0. The committed logs were produced earlier in a different environment whose exact versions I did not record, so small numeric differences in `make compare` are possible.

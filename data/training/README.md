@@ -1,53 +1,21 @@
 # data/training
 
-This folder holds the raw, self-collected agent-PR dataset used for Phase 0
-model validation. **The actual data files are gitignored** — they're
-regenerable from the GitHub API via `research/pull_pr_data.py`, so they
-aren't committed to keep the repo small and avoid redistributing scraped
-GitHub data wholesale.
+Everything in this folder except this README is generated locally and gitignored. AIDev content is not redistributed: each source repository keeps its own license (see the dataset card at huggingface.co/datasets/hao-li/AIDev), so this repository publishes aggregate results only. Do not commit, share or publish any file listed below.
 
-## Regenerating the dataset
+`make data` (run from the repository root) creates these from the AIDev dataset on Hugging Face:
 
-```bash
-cd research
-cp ../.env.example ../.env   # add your own GITHUB_TOKEN
-pip install -r requirements.txt
-python pull_pr_data.py
-```
-
-See the script's docstring and `--help` for options (`--repos`, `--authors`,
-`--limit`, `--include-force-push`).
-
-## Schema
-
-Output: `pr_dataset_raw.csv`, one row per pull request.
-
-| Column | Type | Description |
+| Path | What it is | Script |
 |---|---|---|
-| `repo` | string | `owner/name` of the repository |
-| `pr_number` | int | PR number within the repo |
-| `author` | string | GitHub login of the PR author (bot/app account) |
-| `created_at` | datetime (UTC) | When the PR was opened |
-| `closed_at` | datetime (UTC) | When the PR was closed (merged or not); empty if still open |
-| `merged_at` | datetime (UTC) | When the PR was merged; empty if never merged |
-| `merged` | bool | Derived: `True` if `merged_at` is set |
-| `state` | string | `open` or `closed` (GitHub's state field) |
-| `additions` | int | Lines added |
-| `deletions` | int | Lines removed |
-| `diff_size` | int | `additions + deletions` |
-| `changed_files` | int | Number of files touched |
-| `commits` | int | Number of commits in the PR |
-| `comments` | int | Issue-level comment count |
-| `review_comments` | int | Code review comment count |
-| `has_plan` | bool | Heuristic: does the PR body contain something resembling a stated plan (headers, numbered steps, checklists)? |
-| `body_length` | int | Character length of the PR description |
-| `title` | string | PR title |
-| `duration_hours` | float or null | Hours between `created_at` and `closed_at`; null if still open |
-| `force_pushed` | bool or null | Whether a force-push occurred during review. Null unless the script was run with `--include-force-push` |
+| `aidev_pr_size_features.parquet` | Per-PR size aggregates for the current release (`main`): `pr_id`, `add_sum`, `del_sum`, `n_files`, `n_test_files`, `n_commits`, `touches_tests`. Summed over all commits in `pr_commit_details`, so they describe the PR as it ended. | `research/aidev_extract_size.py` |
+| `aidev_v3_pr_size_features.parquet` | The same columns for the v3 tag, the version the Circuit Breaker paper appears to use. | `research/aidev_extract_size_v3.py` |
+| `cache/commit_details/`, `cache/commit_details_v3/` | One small pickle per parquet row group, so interrupted extraction can resume. | same scripts |
+| `cache/review_counts/` | Per-PR counts of reviews, comments and review comments, split into bot and human (`n_all`, `n_bot`, `n_human`), from the `main` tables. v3 effort labels are computed in memory by `research/aidev_v3.py`. | `research/aidev_extract_reviews.py` |
+| `v3_submitters.parquet` | A pseudonymous submitter id per v3 PR (a hash with a local random salt) and the source it came from. | `research/aidev_submitters.py` |
+| `.salt` | The random salt behind those ids. | same script |
+| `*.log` | Working copies of what the scripts print. The committed copies are in `research/results/`. | |
 
-## Known limitations (update as discovered)
+The submitter ids are pseudonymous, not anonymous: they derive from names, logins or emails that appear in the dataset. Never publish this file, the salt, or per-submitter results.
 
-- **Sample is not a random sample of all agent PRs** — it's limited to the repos and bot author logins listed in `pull_pr_data.py`, which were chosen because they're known to receive agent PR traffic, not randomly selected. Treat findings as directional, not universally representative, until the sample is broadened.
-- **`has_plan` is a keyword/pattern heuristic**, not a semantic understanding of whether a real plan was stated. It will have false positives and negatives — documented honestly, not treated as ground truth.
-- **`facebook/react` is excluded** — the GitHub Search API consistently returns a 422 error for structured queries against this repo (confirmed across multiple runs and retry attempts), for reasons not yet understood. See commit history in `research/pull_pr_data.py` for details.
-- **Some agent identities are hard to pin down.** GitHub's native agent flow can route PRs from different underlying models (e.g. Claude, Codex) through a shared `copilot-swe-agent` app identity, so per-agent breakdowns may undercount some agents. Documented as a caveat, not silently ignored.
+`pr_dataset_raw.csv` and its `.bak`, if present, are the vscode-centered sample scraped by the original Phase 0 plan with `research/pull_pr_data.py`. The audit does not use them.
+
+Extraction streams only small columns from very large files. It takes about an hour on a slow connection and resumes where it stopped. See the Reproduce section of `research/findings.md` for timeouts and IPv6 on WSL.
