@@ -9,10 +9,21 @@ NUM = re.compile(r"-?\d+\.\d+")
 
 
 def clean(path):
-    lines = [
-        x.rstrip() for x in path.read_text().splitlines() if not x.startswith("Warning")
-    ]
-    return "\n".join(x for x in lines if x.strip())
+    out, skip_next = [], False
+    for line in path.read_text().splitlines():
+        line = line.rstrip()
+        if skip_next:
+            skip_next = False
+            if line.startswith(" "):
+                continue
+        if line.startswith("Warning"):
+            continue
+        if "Warning:" in line:
+            skip_next = True
+            continue
+        if line.strip():
+            out.append(line)
+    return "\n".join(out)
 
 
 def main():
