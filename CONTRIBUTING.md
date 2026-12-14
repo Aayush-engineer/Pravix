@@ -1,60 +1,46 @@
 # Contributing to Pravix
 
-Thanks for your interest in Pravix.
+Thanks for your interest. Pravix is a single-author research audit of agent-authored pull request prediction. The first audit is written up in [`research/findings.md`](research/findings.md).
 
-## Current status: contributions not yet open
+## Current status: code contributions are not open yet
 
-Pravix is in **Phase 0 — Model Validation** (see the [Roadmap](README.md#roadmap)
-in the README for where this fits). Before accepting contributions to the
-codebase, we're independently verifying that the core prediction model
-actually holds signal on real, self-collected data. Building infrastructure
-or features on top of an unproven model would waste contributor time, so
-we're deliberately holding off.
+There is no product code to extend. Further work (see the [Roadmap](README.md#roadmap)) depends on whether a creation-time signal survives better data, and I would rather settle that first than have contributors build on an open question.
 
-## What you can do right now
+## What helps most right now
 
-- **Watch/star the repo** to be notified when Phase 1 opens.
-- **Open an issue** using the [feature request template](.github/ISSUE_TEMPLATE/feature_request.md)
-  if you have relevant research, datasets, or prior art we should be aware
-  of — this is genuinely useful at this stage. Use the
-  [bug report template](.github/ISSUE_TEMPLATE/bug_report.md) if something
-  in the research scripts (`research/pull_pr_data.py`) doesn't run correctly
-  for you.
-- **Read `research/findings.md`** (once published) and challenge our
-  methodology if you think it's flawed. Honest, specific pushback — "your
-  sample is too small," "this feature leaks the label," "your baseline is
-  weak" — is more valuable right now than code.
-- **Point out prior art.** If you know of an existing tool or paper doing
-  this exact thing, please open an issue — we'd rather find out now than
-  after launch.
+- **Challenge the methodology.** Specific pushback is worth more than code: "this feature leaks the label", "that split still shares submitters", "your effort label is dominated by bots".
+- **Report a reproduction attempt.** Run `make setup && make test` (minutes) or the full `make data && make experiments && make compare` (hours). Open an issue with what you ran, your Python and package versions, and the output of `make compare`.
+- **Point out prior art.** If a paper or tool already does what an audit claim describes, please say so. I would rather learn it now. The related-work list in the findings was written from abstracts and excerpts, so corrections there are especially welcome.
+- **Report incorrect numbers.** If a table in the findings does not match its log in `research/results/`, that is a bug. Open one with the [bug report template](.github/ISSUE_TEMPLATE/bug_report.md).
+- **Suggest research directions** with the [feature request template](.github/ISSUE_TEMPLATE/feature_request.md).
 
-## When contributions open (Phase 1+)
+## Please do not include in issues
 
-Once the core model is validated, we'll open contributions to:
+- Personal information about developers, or the names of individual submitters.
+- PR titles, bodies or commit messages copied from the AIDev dataset. Each source repository keeps its own license.
+- Access tokens of any kind.
 
-- `packages/core` — feature extraction, model, calibration
-- `packages/cli` — the command-line tool
-- `packages/github-action` — the GitHub Action wrapper
-- `docs/` — methodology, guides, FAQ
+## Running things locally
 
-We'll publish a full contribution guide at that point covering coding
-standards, commit conventions ([Conventional Commits](https://www.conventionalcommits.org/)),
-branch/PR workflow, and how to run tests locally. This file will be
-updated when that happens — watch the repo to be notified.
+Requires Python 3.12. From the repository root:
+
+    make setup   # virtualenv and dependencies
+    make test    # unit tests and the check that findings numbers appear in the logs
+
+The long reproduction path is described in the Reproduce section of `research/findings.md`.
+
+## If code contributions open later
+
+I will publish a full contribution guide at that point and update this file. Watch the repository if you want to know.
 
 ## Licensing of contributions
 
-Pravix is licensed under [Apache-2.0](LICENSE). Any contribution you submit
-once contributions open will be licensed under the same terms — please
-don't submit code you don't have the rights to relicense this way.
+Pravix is licensed under [Apache-2.0](LICENSE). Anything you contribute will be licensed under the same terms, so please don't submit anything you don't have the right to license that way.
 
 ## Code of Conduct
 
-This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
-By participating, you agree to abide by its terms.
+This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md). By participating, you agree to abide by its terms.
 
 ## Questions?
 
-Open an issue with the `question` label, or check
-[`SECURITY.md`](SECURITY.md) if it's a security concern rather than a
-general question.
+Open an issue with the `question` label, or see [`SECURITY.md`](SECURITY.md) if it is a security concern.

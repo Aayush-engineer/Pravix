@@ -1,47 +1,56 @@
 # FAQ
 
-## Why not just use PR-Agent, CodeRabbit, or GitHub's own Agentic Workflows?
+## What is Pravix right now?
 
-Those tools have an LLM read the diff and form an opinion on code quality. That's a genuinely different job, done at a different time:
+A research audit, not a tool. It asks whether published claims about predicting the outcome of agent-authored pull requests from cheap structural features hold up under careful evaluation, using the public AIDev dataset. The results, with their limits, are in [`research/findings.md`](../research/findings.md). No CLI, GitHub Action or hosted service exists.
 
-| | PR-Agent / CodeRabbit / Agentic Workflows | Pravix |
-|---|---|---|
-| **What it judges** | Code quality, correctness, style | Likelihood of merge / review-effort risk |
-| **When** | After the diff exists, on request or per push | The moment the PR is opened |
-| **How** | LLM reads the code | Structural metadata only (size, timing, history) |
-| **Cost per PR** | An LLM API call | None for the core score |
-| **Explainability** | A generated opinion | Named contributing factors from a fixed feature set |
+## What did it find?
 
-Pravix is meant to sit **before** those tools, not replace them — a free, instant triage signal that helps a maintainer decide how much attention a PR deserves before anyone (human or LLM) spends time reading it.
+- A simplified model reproduces the full-model AUC of the MSR '26 Circuit Breaker paper on the paper's own temporal split (0.946 against 0.957), but not its size-only baseline.
+- The pooled temporal AUC is mostly a Codex result. Without Codex it is 0.75, and Codex alone falls from 0.96 to 0.88 once instant merges are removed and to 0.68 on unseen submitters. For Copilot there is no such drop.
+- Merge outcome is weakly predictable on unseen submitters, from 0.57 (Codex) to 0.71 (Copilot).
+- "High review effort" is largely bot messages. For three of the five agents, a third or more of high-effort PRs have no human message.
 
-## Isn't this just... an AI-generated-code detector?
+## What can't I conclude from it?
 
-No. Pravix doesn't try to determine whether a human or an agent wrote the code, and it doesn't judge the code itself at all. It only uses metadata about PRs that are *already known* to be agent-authored (via the author account), to predict an outcome (merge / ghost / high-effort review) based on patterns in that specific population.
+- That any feature is known at PR creation time. Size and text features are final-state proxies.
+- Anything about ordinary repositories. AIDev's curated subset is limited to repositories with 100 or more stars.
+- Anything about ghosting, which has not been tested, or about existing triage tools, which have not been benchmarked.
+- That submitter identities are exact. For Copilot, Devin and Cursor they are inferred from assignees and co-author trailers.
+- That the papers cited are wrong. Their features and labels differ from mine, and I read only abstracts and excerpts.
 
-## Does this replace human code review?
+## Should I use a model like this to triage pull requests?
 
-No, and it's designed not to. See the [Design principles](../README.md#design-principles) in the README — it's explicitly quiet by default (one label or comment, no auto-closing) and positions itself as a triage signal, not a gatekeeper.
+Not on this evidence. On unseen submitters the signal is modest at best, and "high effort" measures engagement, not value. If you want a triage score, test it on your own repository's history against a baseline that only knows who submitted and where, and hold out whole submitters when you evaluate it.
 
-## Why no LLM call for the core score? Wouldn't that be more accurate?
+## Why not just use PR-Agent, CodeRabbit or the heuristic "slop" scorers?
 
-Possibly, on some dimensions — but it would also mean per-PR cost, latency, and a harder-to-audit prediction. The research Pravix is built on ([see Research basis](../README.md#research-basis)) specifically found that cheap structural signals alone reach a strong AUC on this particular prediction task (merge/ghost outcome, not code quality). Optional LLM-assisted features may be added later as an opt-in layer for the highest-risk subset, but the core score will always work without one.
+They do different jobs. LLM reviewers read the diff and comment on quality, and heuristic scorers apply hand-set rules. This audit does not compare against them, and I have not benchmarked any of them (see the [Roadmap](../README.md#roadmap)). I do not claim a better alternative.
 
-## What happens to PRs that get flagged as high-risk?
+## Does it replace human code review? Would it close pull requests automatically?
 
-Nothing automatic. Pravix's default behavior (once the GitHub Action ships in Phase 3) is to post a single label or collapsed comment — the maintainer decides what to do with that information. Pravix never closes, comments repeatedly, or blocks a PR on its own.
+No. Nothing here is built to close, block or reject anything, and advisory-only is a design rule of the project.
 
-## Is my repo's data sent anywhere?
+## Why no LLM?
 
-The CLI (Phase 2) and self-hosted GitHub Action (Phase 3) run entirely against the GitHub API using your own token/permissions — no data is sent to a Pravix-run server for the core scoring. The public leaderboard (Phase 4) will only include repos and PRs that are already public on GitHub, and will document its methodology and opt-out process before launch.
+I did not test one. The problems the audit found are about label definitions and evaluation splits, and a stronger model would not fix either.
 
-## How do I know the accuracy claims are real and not marketing?
+## Is my repository's data sent anywhere?
 
-You don't have to take them on faith — every number Pravix publishes comes with the code and (where licensing/size allows) the data to reproduce it, in `benchmarks/eval.py` and `docs/methodology.md`. If you can't reproduce a claimed number, please open an issue — that's a bug in our documentation or methodology, not something to just take on faith.
+No. Nothing runs against your repository. The scripts read the public AIDev dataset from Hugging Face. A free Hugging Face token only speeds downloads, and no GitHub token is needed for the audit.
 
-## Is this project affiliated with GitHub, Anthropic, OpenAI, or any coding agent vendor?
+## Does the project identify individual developers?
 
-No. Pravix is an independent project. Any coding agent or tool named in this documentation (Copilot, Devin, Cursor, Codex, Claude, PR-Agent, CodeRabbit, etc.) is referenced only to describe the ecosystem it operates in, not as an endorsement or partnership.
+No. Submitter ids are hashes made with a local random salt, the mapping is never published, and only aggregate results appear in the repository. Please don't name individual developers in issues.
 
-## Contributions aren't open yet — when will they be?
+## How do I check the numbers?
 
-Once Phase 0 (model validation) is complete and honestly documented in `research/findings.md`. See [CONTRIBUTING.md](../CONTRIBUTING.md) and the [Roadmap](../README.md#roadmap) for current status.
+Run `make setup && make test` to run the unit tests and confirm that every number in the findings appears in a results log. Run `make data && make experiments && make compare` for the full reproduction, which takes hours. That check is weak: it shows a number exists in a log, not that it is the right one, so read the tables against the logs in `research/results/` if it matters to you. Small numeric differences can come from library versions. If you cannot reproduce a number, please open an issue.
+
+## Is this affiliated with GitHub, Anthropic, OpenAI or any coding-agent vendor?
+
+No. Pravix is an independent project. Tools and companies named here are mentioned only to describe the ecosystem, not as an endorsement or partnership.
+
+## Can I contribute?
+
+Not code yet, but feedback is welcome and useful. See [CONTRIBUTING.md](../CONTRIBUTING.md).
