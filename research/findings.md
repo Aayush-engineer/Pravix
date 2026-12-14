@@ -121,16 +121,12 @@ The pooled test set is 77% Codex, so the pooled number is mostly a Codex number.
 
 ## Reproduce
 
-Run the extract scripts and `aidev_experiment1.py` from the repository root and the other scripts from `research/`, using the virtualenv. The first downloads are large and a flaky connection may need IPv6 disabled.
+Requires Python 3.12 and a few GB of network transfer from the Hugging Face Hub. The extraction steps stream only small columns and take about an hour on a slow connection; they are resumable. I have not measured disk use exactly.
 
-    python research/aidev_extract_size.py
-    python research/aidev_extract_reviews.py
-    python research/aidev_extract_size_v3.py
-    cd research
-    python aidev_experiment2.py
-    python aidev_experiment3.py
-    python aidev_experiment3b.py
-    python aidev_experiment4.py
-    python aidev_experiment5.py
-    python aidev_experiment6.py
-    python aidev_experiment7.py
+    make setup        # virtualenv and dependencies
+    make data         # extract features, review counts and submitters (slow)
+    make test         # unit tests, and a check that numbers in findings.md appear in the logs
+    make experiments  # rerun every experiment into research/results_rerun/
+    make compare      # compare the rerun logs with the committed ones in research/results/
+
+If downloads time out, disabling IPv6 (`sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1`) fixed it for me on WSL. Small numeric differences between a rerun and the committed logs can come from library versions; `make compare` reports the largest difference per log. The legacy scripts `pull_pr_data.py` and `train_baseline.py` belong to the original plan and are not part of this audit.

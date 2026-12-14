@@ -10,3 +10,4 @@ data/training/*
 !data/training/.gitkeep
 !data/training/README.md
 external/
+research/results_rerun/

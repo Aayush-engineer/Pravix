@@ -42,6 +42,7 @@ These are exploratory results from one person. Size and text features are final-
 ## Repository
 
 - `research/`: extraction and experiment scripts, and `research/results/` with their logs
+- `Makefile`: `make setup`, `make data`, `make test`, `make experiments`, `make compare` (see the Reproduce section of the findings)
 - `research/findings.md`: results, limits and what is not claimed
 - `research/tests/` and `research/check_numbers.py`: unit tests for the leakage-safe history and evaluation helpers, and a check that every number in the findings appears in a results log
 - `data/training/`: local data and caches, gitignored

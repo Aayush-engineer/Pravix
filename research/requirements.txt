@@ -3,4 +3,6 @@ pandas>=2.0
 python-dotenv>=1.0
 tqdm>=4.66
 scikit-learn>=1.4
-jupyter>=1.0
+pyarrow>=15
+huggingface_hub>=0.23
+pytest>=8
