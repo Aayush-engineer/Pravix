@@ -72,7 +72,7 @@ Size alone: the paper reports 0.933 on a temporal split. One size feature gives 
 | High effort | size only (4) | 0.596 | 0.494 +/- 0.020 |
 | Merged | all features | 0.602 | 0.610 +/- 0.026 |
 
-90% of the temporal test rows come from users who also appear in training. With a human-messages-only label the gap persists (0.837 temporal, 0.583 +/- 0.037 user-disjoint, and size alone also gets 0.583). Sources: `results/exp6.log`, `results/exp7.log`.
+90% of the temporal test rows come from users who also appear in training. With a human-messages-only label the gap persists (0.837 temporal, 0.583 +/- 0.037 user-disjoint, and size alone also gets 0.583). Section 6 reports 0.677 +/- 0.090 for the same cohort under a different random assignment of submitters to folds; the difference is within the split-to-split spread, so treat the Codex figure as roughly 0.63 to 0.68. Sources: `results/exp6.log`, `results/exp7.log`.
 
 ### 5. What "high effort" means
 
