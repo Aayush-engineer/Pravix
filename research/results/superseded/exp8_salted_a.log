@@ -1,0 +1,50 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+coverage among non-instant closed PRs:
+agent
+Claude_Code     0.979
+Copilot         0.998
+Cursor          0.683
+Devin           0.960
+OpenAI_Codex    0.998
+
+=== pooled (all agents) | rows 21,102 | submitters 2,844 | top-10 share 0.33 | temporal-test rows from seen submitters 0.74 | high-cost share 0.20 (thr>=4) | merge rate 0.67
+  hc     T0-lite         temporal 0.864 | submitter-disjoint 0.827 +/- 0.027
+  hc     minus text      temporal 0.857 | submitter-disjoint 0.800 +/- 0.024
+  hc     size only (4)   temporal 0.696 | submitter-disjoint 0.719 +/- 0.025
+  merged T0-lite         temporal 0.613 | submitter-disjoint 0.651 +/- 0.013
+  merged minus text      temporal 0.617 | submitter-disjoint 0.644 +/- 0.010
+  merged size only (4)   temporal 0.581 | submitter-disjoint 0.610 +/- 0.013
+
+=== Claude_Code: skipped (181 submitters, 356 rows)
+
+=== Copilot | rows 3,879 | submitters 940 | top-10 share 0.13 | temporal-test rows from seen submitters 0.48 | high-cost share 0.21 (thr>=9) | merge rate 0.55
+  hc     T0-lite         temporal 0.796 | submitter-disjoint 0.793 +/- 0.011
+  hc     minus text      temporal 0.811 | submitter-disjoint 0.795 +/- 0.012
+  hc     size only (4)   temporal 0.788 | submitter-disjoint 0.763 +/- 0.010
+  merged T0-lite         temporal 0.719 | submitter-disjoint 0.712 +/- 0.011
+  merged minus text      temporal 0.705 | submitter-disjoint 0.706 +/- 0.008
+  merged size only (4)   temporal 0.688 | submitter-disjoint 0.679 +/- 0.013
+
+=== Cursor | rows 832 | submitters 241 | top-10 share 0.31 | temporal-test rows from seen submitters 0.66 | high-cost share 0.27 (thr>=3) | merge rate 0.74
+  hc     T0-lite         temporal 0.556 | submitter-disjoint 0.589 +/- 0.039
+  hc     minus text      temporal 0.601 | submitter-disjoint 0.570 +/- 0.047
+  hc     size only (4)   temporal 0.533 | submitter-disjoint 0.526 +/- 0.039
+  merged T0-lite         temporal 0.623 | submitter-disjoint 0.634 +/- 0.042
+  merged minus text      temporal 0.564 | submitter-disjoint 0.573 +/- 0.054
+  merged size only (4)   temporal 0.594 | submitter-disjoint 0.599 +/- 0.042
+
+=== Devin | rows 4,433 | submitters 499 | top-10 share 0.30 | temporal-test rows from seen submitters 0.75 | high-cost share 0.27 (thr>=5) | merge rate 0.57
+  hc     T0-lite         temporal 0.639 | submitter-disjoint 0.695 +/- 0.012
+  hc     minus text      temporal 0.689 | submitter-disjoint 0.674 +/- 0.020
+  hc     size only (4)   temporal 0.631 | submitter-disjoint 0.651 +/- 0.024
+  merged T0-lite         temporal 0.664 | submitter-disjoint 0.614 +/- 0.027
+  merged minus text      temporal 0.680 | submitter-disjoint 0.611 +/- 0.044
+  merged size only (4)   temporal 0.667 | submitter-disjoint 0.615 +/- 0.035
+
+=== OpenAI_Codex | rows 11,602 | submitters 1,066 | top-10 share 0.55 | temporal-test rows from seen submitters 0.91 | high-cost share 0.27 (thr>=1) | merge rate 0.74
+  hc     T0-lite         temporal 0.883 | submitter-disjoint 0.677 +/- 0.090
+  hc     minus text      temporal 0.870 | submitter-disjoint 0.621 +/- 0.088
+  hc     size only (4)   temporal 0.597 | submitter-disjoint 0.527 +/- 0.022
+  merged T0-lite         temporal 0.606 | submitter-disjoint 0.569 +/- 0.018
+  merged minus text      temporal 0.595 | submitter-disjoint 0.565 +/- 0.011
+  merged size only (4)   temporal 0.543 | submitter-disjoint 0.545 +/- 0.022

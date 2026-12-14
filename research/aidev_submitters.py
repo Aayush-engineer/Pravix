@@ -1,16 +1,18 @@
-"""Recover a pseudonymous human submitter id per AIDev v3 PR. Raw identities are never stored or printed."""
+"""Recover a pseudonymous human submitter code per AIDev v3 PR.
 
-import hashlib
-import os
+Raw identities are never stored or printed. Codes are integers assigned in order of first appearance,
+so they are deterministic for a fixed dataset revision and carry no identity information.
+"""
+
 import re
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from huggingface_hub import hf_hub_download
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/training/v3_submitters.parquet"
-SALT_FILE = ROOT / "data/training/.salt"  # gitignored via data/training/*; never commit
 
 TRAILER = re.compile(r"(?im)^co-authored-by:\s*(.*?)\s*<([^>]*)>")
 GH_NOREPLY = re.compile(r"^(?:\d+\+)?([^@]+)@users\.noreply\.github\.com$", re.I)
@@ -39,14 +41,6 @@ def key_from(name, email):
     if not email or "noreply" in email:
         return "name:" + name.lower() if name else None
     return "mail:" + email
-
-
-def salt():
-    if SALT_FILE.exists():
-        return SALT_FILE.read_text().strip()
-    s = os.urandom(16).hex()
-    SALT_FILE.write_text(s)
-    return s
 
 
 def top_key(series):
@@ -84,22 +78,20 @@ for pid, agent, user in zip(pr["id"], pr["agent"], pr["user"]):
         key, src = assignee[pid], "assignee"
     if key is None and pid in trailer.index:
         key, src = trailer[pid], "trailer"
-    out.append((pid, key, src))
+    out.append((pid, agent, key, src))
 
-s = salt()
-res = pd.DataFrame(out, columns=["id", "key", "source"])
-res["submitter"] = res["key"].map(
-    lambda k: (
-        hashlib.sha256((s + k).encode()).hexdigest()[:12]
-        if isinstance(k, str)
-        else None
-    )
+res = (
+    pd.DataFrame(out, columns=["id", "agent", "key", "source"])
+    .sort_values("id")
+    .reset_index(drop=True)
 )
+codes = pd.factorize(res["key"])[0].astype(float)
+codes[codes < 0] = np.nan
+res["submitter"] = codes
 res[["id", "submitter", "source"]].to_parquet(OUT)
 
-res["agent"] = pr["agent"].values
 print(
-    "coverage by agent (share of PRs with a submitter id), source mix, distinct submitters, top-10 share:"
+    "coverage by agent (share of PRs with a submitter code), source mix, distinct submitters, top-10 share:"
 )
 for ag, g in res.groupby("agent"):
     h = g.dropna(subset=["submitter"])
@@ -111,4 +103,4 @@ multi = res.dropna(subset=["submitter"]).groupby("submitter")["agent"].nunique()
 print(
     f"submitters appearing under more than one agent: {(multi > 1).sum():,} of {len(multi):,}"
 )
-print(f"saved {OUT.name} (hashed ids only)")
+print(f"saved {OUT.name} (integer codes only)")
