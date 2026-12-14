@@ -1,5 +1,6 @@
 .RECIPEPREFIX := >
 SHELL := /bin/bash
+.SHELLFLAGS := -e -o pipefail -c
 PY := .venv/bin/python
 RERUN := research/results_rerun
 export HF_HUB_DOWNLOAD_TIMEOUT ?= 120
