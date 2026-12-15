@@ -115,7 +115,7 @@ The pooled test set is 77% Codex, so the pooled number is mostly a Codex number.
 ## What these results support
 
 - A simplified model matches the paper's full-model AUC on the paper's own splits. The drop on unseen submitters is large for Codex (0.88 to 0.65), where ten submitters write 55% of PRs, and absent for Copilot (0.80 to 0.80), where they write 13% (section 6).
-- Merge outcome is weakly predictable on unseen submitters: 0.56 for Codex, 0.64 for Devin, 0.66 for Cursor (small sample) and 0.73 for Copilot (section 6).
+- Merge outcome is weakly predictable on unseen submitters: 0.58 for Codex, 0.64 for Devin, 0.66 for Cursor (small sample) and 0.73 for Copilot (section 6).
 - "High effort" measures engagement, partly by bots, and is not waste.
 
 ## What these results do not support

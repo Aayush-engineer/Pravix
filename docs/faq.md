@@ -8,7 +8,7 @@ A research audit, not a tool. It asks whether published claims about predicting 
 
 - A simplified model reproduces the full-model AUC of the MSR '26 Circuit Breaker paper on the paper's own temporal split (0.946 against 0.957), but not its size-only baseline.
 - The pooled temporal AUC is mostly a Codex result. Without Codex it is 0.75, and Codex alone falls from 0.96 to 0.88 once instant merges are removed and to 0.65 on unseen submitters. For Copilot there is no such drop.
-- Merge outcome is weakly predictable on unseen submitters, from 0.56 (Codex) to 0.73 (Copilot).
+- Merge outcome is weakly predictable on unseen submitters, from 0.58 (Codex) to 0.73 (Copilot).
 - "High review effort" is largely bot messages. For three of the five agents, a third or more of high-effort PRs have no human message.
 
 ## What can't I conclude from it?

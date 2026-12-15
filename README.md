@@ -21,7 +21,7 @@ On the AIDev dataset (the version used by the MSR '26 Circuit Breaker paper, plu
 - A simplified model matches the paper's full-model AUC on its own splits (0.95 temporal, 0.83 repo-disjoint) The drop on unseen submitters is large for Codex (0.88 to 0.65), where ten submitters write 55% of PRs, and absent for Copilot (0.80 to 0.80), where they write 13%.
 - I could not reproduce the paper's size-only baseline of 0.93. I get 0.56 to 0.65.
 - The pooled temporal AUC (0.95) is mostly a Codex result. Without Codex it is 0.75, and Codex alone falls from 0.96 to 0.88 without instant merges and to 0.65 on unseen submitters. This is a decomposition, not a controlled ablation.
-- Merge outcome is weakly predictable on unseen submitters: about 0.56 to 0.66 for Codex, Devin and Cursor, and 0.73 for Copilot.
+- Merge outcome is weakly predictable on unseen submitters: about 0.58 to 0.66 for Codex, Devin and Cursor, and 0.73 for Copilot.
 - "High review effort" is mostly bot messages (about 50% to 70% depending on the agent), and for a third of high-effort PRs from Codex, Devin and Cursor there is no human message at all.
 
 These are exploratory results from one person. Size and text features are final-state proxies, not true creation-time values.
